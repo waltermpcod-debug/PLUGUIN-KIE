@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KIE GPT Image 2</title>
+    <link rel="stylesheet" href="./assets/index.css" />
+  </head>
+  <body>
+    <div class="panel-root">
+      <header class="topbar">
+        <div class="brand-section">
+          <h1 class="brand-title">Plugins <span class="brand-kie">KIE</span></h1>
+        </div>
+        <div class="settings-section">
+          <select id="modelPicker" class="uxp-select">
+            <option value="gpt-image-2-image-to-image" selected>GPT Image 2</option>
+            <option value="nano-banana-pro">Nano Banana Pro</option>
+            <option value="seedream/4.5-edit">Seedream 4.5</option>
+            <option value="flux-2/flex-image-to-image">Flux-2</option>
+            <option value="nano-banana-2">Nano Banana 2</option>
+          </select>
+          <button id="openSettingsBtn" class="settings-btn" title="Ajustes API" aria-label="Ajustes API">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="mainPanel" class="main-panel">
+        <div class="block">
+          <label class="label" for="promptInput">Prompt</label>
+          <sp-textarea id="promptInput" rows="4" placeholder="Describe la imagen que quieres generar"></sp-textarea>
+        </div>
+
+        <div class="block references-block">
+          <div class="label-row">
+            <span class="label">Referencias (max 3)</span>
+            <span id="referenceCount" class="count">0/3</span>
+          </div>
+          <div class="references-row">
+            <input id="referenceInput" class="hidden-input" type="file" accept="image/*" multiple />
+            <button id="pickImagesBtn" class="upload-box" type="button" aria-label="Cargar imagenes">+</button>
+            <div id="thumbnails" class="thumb-grid"></div>
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="label">Resolucion</span>
+          <sp-radio-group id="resolutionGroup" selected="1k" horizontal>
+            <sp-radio value="1k">1K</sp-radio>
+            <sp-radio value="2k">2K</sp-radio>
+            <sp-radio value="4k">4K</sp-radio>
+          </sp-radio-group>
+          <p id="resolutionHint" class="hint"></p>
+        </div>
+
+        <div class="block">
+          <div class="label-row">
+            <span class="label">Proporcion</span>
+            <span id="aspectResolutionInfo" class="count"></span>
+          </div>
+          <select id="aspectRatioPicker" class="uxp-select">
+            <option value="auto" selected>Auto</option>
+            <option value="1:1">1:1 Cuadrado</option>
+            <option value="3:2">3:2 Horizontal</option>
+            <option value="2:3">2:3 Vertical</option>
+            <option value="4:3">4:3 Horizontal</option>
+            <option value="3:4">3:4 Vertical</option>
+            <option value="16:9">16:9 Horizontal</option>
+            <option value="9:16">9:16 Vertical</option>
+          </select>
+        </div>
+
+        <div class="block">
+          <div class="label-row">
+            <span class="label" id="selectionLabel">Selección Photoshop</span>
+            <span id="selectionInfo" class="count">No hay selección</span>
+          </div>
+        </div>
+
+        <sp-button id="generateBtn" variant="accent" class="generate-btn">GENERAR</sp-button>
+        <p id="statusText" class="status"></p>
+        <img id="resultPreview" class="result-preview hidden" alt="Resultado generado" />
+      </section>
+
+      <section id="settingsPanel" class="settings-panel visible">
+        <h2 class="settings-title">Ajustes API</h2>
+        <sp-textfield id="apiKeyInput" type="password" placeholder="Ingresa tu API key de KIE"></sp-textfield>
+        <div class="settings-actions">
+          <sp-button id="deleteApiBtn" variant="negative">Eliminar</sp-button>
+          <sp-button id="saveApiBtn" variant="accent">Guardar</sp-button>
+          <sp-button id="backBtn" variant="secondary">Atras</sp-button>
+        </div>
+      </section>
+
+      <sp-action-button id="reloadPluginBtn" class="reload-fab" quiet title="Recargar plugin" aria-label="Recargar plugin">
+        🔄
+      </sp-action-button>
+    </div>
+
+    <script src="./assets/index.js"></script>
+  </body>
+</html>
